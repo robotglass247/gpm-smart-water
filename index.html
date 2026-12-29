@@ -87,6 +87,38 @@ main{padding-left:var(--pad);padding-right:var(--pad)}
 @keyframes waterContactWave{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.65);opacity:0}}
 @keyframes waterContactRing{0%,100%{transform:rotate(0)}10%,30%,50%{transform:rotate(-22deg)}20%,40%,60%{transform:rotate(22deg)}70%{transform:rotate(0)}}
 @media(prefers-reduced-motion:reduce){.floating .float-btn,.floating .float-btn::before,.floating .float-btn::after,.floating .float-btn.phone .icon{animation:none!important}.floating .float-btn::before,.floating .float-btn::after{opacity:0}}
+
+/* V24.10: title bands and Vietnamese typography */
+body{font-family:"Segoe UI",Arial,Helvetica,sans-serif}
+header{background:linear-gradient(90deg,#f0f9ff,#dceffb);border-bottom:1px solid #b8d9ee}
+.nav-link{color:#103b63}.nav-link:hover{background:#cbe7fa}.nav-link.active{color:#fff}
+.reg-title,.eff-header,.process-intro h2,.result-card h3,.more .panel>h2{background:linear-gradient(100deg,#e0f2fd,#edf8ff);border:1px solid #c9e4f5;border-radius:8px;padding:8px 10px;color:#103b63}
+.result-card h3 .icon,.process-intro h2 .icon{color:#0075bf}
+.metric strong{font-family:Arial,Helvetica,sans-serif;font-weight:700;letter-spacing:normal;line-height:1.25;font-variant-numeric:tabular-nums}
+.metric-title,.metric .pct{font-weight:600;letter-spacing:normal}
+@media(max-width:540px){.reg-title,.eff-header,.process-intro h2,.result-card h3,.more .panel>h2{padding:6px 8px}.metric strong{letter-spacing:normal}}
+
+/* V24.12: independent, visible contact animations */
+.floating{overflow:visible;gap:24px;right:20px}
+.floating .float-btn{animation:none!important;transition:none;overflow:visible;isolation:auto}
+.floating .float-btn::before,.floating .float-btn::after{content:none;animation:none!important}
+.floating .contact-wave{position:absolute;inset:-3px;border:3px solid var(--c);border-radius:50%;pointer-events:none;animation:contactWave11 1.6s ease-out infinite;z-index:-1}
+.floating .contact-wave.second{animation-delay:.8s}
+.floating .phone .icon{animation:contactShake11 1.6s ease-in-out infinite!important;transform-origin:center;transform-box:fill-box}
+.floating .zalo .zalo-label{display:block;animation:contactZoom11 1.6s ease-in-out infinite!important}
+@keyframes contactWave11{0%{transform:scale(1);opacity:1}85%,100%{transform:scale(1.65);opacity:0}}
+@keyframes contactShake11{0%,50%,100%{transform:rotate(0)}8%,24%,40%{transform:rotate(-25deg)}16%,32%,48%{transform:rotate(25deg)}}
+@keyframes contactZoom11{0%,100%{transform:scale(1)}35%{transform:scale(1.25)}65%{transform:scale(.95)}}
+@media(prefers-reduced-motion:reduce){.floating .contact-wave,.floating .phone .icon,.floating .zalo .zalo-label{animation:none!important}.floating .contact-wave{display:none}}
+
+/* V24.12: contact motion, independent of older rules */
+@keyframes contact12 {0%,100%{transform:scale(1);box-shadow:0 0 0 0 var(--c)} 35%{transform:scale(1.16);box-shadow:0 0 0 9px transparent} 65%{transform:scale(1);box-shadow:0 0 0 3px var(--c)}}
+@keyframes wave12 {0%{transform:scale(1);opacity:.9}100%{transform:scale(1.65);opacity:0}}
+.floating .float-btn{position:relative;animation:contact12 1.5s ease-in-out infinite!important;overflow:visible!important;--c:#0089e8}
+.floating .float-btn.phone{--c:#0ab447;animation-delay:.3s!important}
+.floating .float-btn .contact-wave{display:block!important;z-index:2;animation:wave12 1.5s ease-out infinite!important;opacity:1;pointer-events:none}
+.floating .float-btn .contact-wave.second{animation-delay:.75s!important}
+@media(prefers-reduced-motion:reduce){.floating .float-btn,.floating .float-btn .contact-wave{animation:none!important}.floating .float-btn .contact-wave{display:none!important}}
 </style>
 </head>
 <body>
@@ -182,7 +214,7 @@ main{padding-left:var(--pad);padding-right:var(--pad)}
 <a href="mailto:qlvhtn1@gmail.com"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-mail"/></svg> qlvhtn1@gmail.com</a>
 <a href="https://www.qlvhtn.vn/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-globe"/></svg> www.qlvhtn.vn</a>
 </div></footer>
-<div class="floating" aria-label="Liên hệ nhanh"><a class="float-btn zalo" href="https://zalo.me/0934568699" target="_blank" rel="noopener noreferrer" aria-label="Nhắn Zalo 0934568699" title="Nhắn Zalo"><span class="zalo-label">Zalo</span></a><a class="float-btn phone" href="tel:0934568699" aria-label="Gọi Hotline 0934568699" title="Gọi Hotline"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-phone"/></svg></a></div>
+<div class="floating" aria-label="Liên hệ nhanh"><a class="float-btn zalo" href="https://zalo.me/0934568699" target="_blank" rel="noopener noreferrer" aria-label="Nhắn Zalo 0934568699" title="Nhắn Zalo"><span class="contact-wave" aria-hidden="true"></span><span class="contact-wave second" aria-hidden="true"></span><span class="zalo-label">Zalo</span></a><a class="float-btn phone" href="tel:0934568699" aria-label="Gọi Hotline 0934568699" title="Gọi Hotline"><span class="contact-wave" aria-hidden="true"></span><span class="contact-wave second" aria-hidden="true"></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-phone"/></svg></a></div>
 <dialog id="contact-dialog" aria-labelledby="dialog-title">
 <div class="dialog-head"><h2 id="dialog-title">Gửi yêu cầu trải nghiệm</h2><button class="close" id="dialog-close" type="button" aria-label="Đóng">×</button></div>
 <p id="dialog-message"></p>
