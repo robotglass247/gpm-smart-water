@@ -157,7 +157,7 @@ header{background:linear-gradient(90deg,#f0f9ff,#dceffb);border-bottom:1px solid
 </section>
 <section class="registration panel" id="register">
 <div class="reg-title"><div class="usercircle"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-user"/></svg></div><h2>Đăng ký trải nghiệm<strong>GPM SMART – WATER</strong></h2></div>
-<form id="registration-form" class="reg-form">
+<form id="registration-form" class="reg-form"><input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
 <div class="fields">
 <label class="field" for="fullname"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-user"/></svg> Họ và tên <b class="required">*</b></span><input id="fullname" name="name" placeholder="Nhập họ và tên" autocomplete="name" maxlength="100" required></label>
 <label class="field" for="telephone"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-phone"/></svg> Điện thoại <b class="required">*</b></span><input id="telephone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Nhập số điện thoại" maxlength="20" required></label>
@@ -215,12 +215,7 @@ header{background:linear-gradient(90deg,#f0f9ff,#dceffb);border-bottom:1px solid
 <a href="https://www.qlvhtn.vn/" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-globe"/></svg> www.qlvhtn.vn</a>
 </div></footer>
 <div class="floating" aria-label="Liên hệ nhanh"><a class="float-btn zalo" href="https://zalo.me/0934568699" target="_blank" rel="noopener noreferrer" aria-label="Nhắn Zalo 0934568699" title="Nhắn Zalo"><span class="contact-wave" aria-hidden="true"></span><span class="contact-wave second" aria-hidden="true"></span><span class="zalo-label">Zalo</span></a><a class="float-btn phone" href="tel:0934568699" aria-label="Gọi Hotline 0934568699" title="Gọi Hotline"><span class="contact-wave" aria-hidden="true"></span><span class="contact-wave second" aria-hidden="true"></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-phone"/></svg></a></div>
-<dialog id="contact-dialog" aria-labelledby="dialog-title">
-<div class="dialog-head"><h2 id="dialog-title">Gửi yêu cầu trải nghiệm</h2><button class="close" id="dialog-close" type="button" aria-label="Đóng">×</button></div>
-<p id="dialog-message"></p>
-<textarea id="request-text" readonly aria-label="Nội dung yêu cầu đăng ký" hidden></textarea>
-<div class="dialog-actions"><a id="email-request" class="button" href="mailto:qlvhtn1@gmail.com"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-mail"/></svg> Soạn email</a><button type="button" id="copy-request" class="button outline"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-copy"/></svg> Sao chép</button><a class="button outline" id="zalo-request" href="https://zalo.me/0934568699" target="_blank" rel="noopener noreferrer">Mở Zalo</a><a class="button outline" href="tel:0934568699"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-phone"/></svg> Gọi hotline</a></div><p class="dialog-status" id="dialog-status" role="status"></p>
-</dialog>
+<dialog id="contact-dialog" aria-labelledby="dialog-title"><div class="dialog-head"><h2 id="dialog-title"></h2><button class="close" id="dialog-close" type="button" aria-label="Đóng">×</button></div><p id="dialog-message" role="status"></p><button class="button" type="button" id="confirm-close" style="width:100%;margin-top:12px">Đóng</button></dialog>
 <script>
 'use strict';
 // V24 — chỉ điền URL LIVE đã được xác nhận. Không chèn URL TEST, token hoặc mã bí mật.
@@ -267,24 +262,21 @@ let ticking=false;window.addEventListener('scroll',()=>{if(!ticking){requestAnim
 if(location.hash&&['#home','#register','#hieu-qua','#quy-trinh','#loi-ich','#hoi-dap'].includes(location.hash))setTimeout(()=>navigate(location.hash),100);
 window.addEventListener('hashchange',()=>{if(navLinks.some(a=>a.hash===location.hash)||location.hash==='#register')navigate(location.hash)});
 
-const dialog=$('contact-dialog');
-function openDialog({title,message,request=''}){ $('dialog-title').textContent=title;$('dialog-message').textContent=message;const has=!!request;$('request-text').value=request;$('request-text').hidden=!has;$('copy-request').hidden=!has;$('copy-request').style.display=has?'':'none';$('email-request').href=has?'mailto:qlvhtn1@gmail.com?subject='+encodeURIComponent('Đăng ký trải nghiệm GPM SMART – WATER')+'&body='+encodeURIComponent(request):'mailto:qlvhtn1@gmail.com?subject='+encodeURIComponent('Hỗ trợ đăng nhập GPM SMART – WATER');$('dialog-status').textContent='';dialog.showModal()}
-$('dialog-close').addEventListener('click',()=>dialog.close());
-dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
-$('telephone').addEventListener('input',()=> $('telephone').setCustomValidity(''));
-$('registration-form').addEventListener('submit',e=>{
- e.preventDefault();const full=$('fullname').value.trim(),org=$('organization').value.trim(),raw=$('telephone').value.trim();
- $('fullname').setCustomValidity(full?'':'Vui lòng nhập họ và tên.');$('organization').setCustomValidity(org?'':'Vui lòng nhập đơn vị hoặc dự án.');
- const phone=raw.replace(/[\s().-]/g,'');const normalized=phone.startsWith('+84')?'0'+phone.slice(3):phone.startsWith('84')?'0'+phone.slice(2):phone;
- $('telephone').setCustomValidity(/^0\d{9}$/.test(normalized)?'':'Vui lòng nhập số điện thoại Việt Nam hợp lệ (10 chữ số hoặc +84).');
- if(!e.currentTarget.reportValidity())return;
- const url=validUrl(WATER_URLS.register);if(url){window.open(url,'_blank','noopener,noreferrer');return}
- const qty=$('quantity').value||'Chưa xác định';
- const request=['ĐĂNG KÝ TRẢI NGHIỆM GPM SMART – WATER','Họ và tên: '+full,'Điện thoại: '+normalized,'Đơn vị / dự án: '+org,'Số đồng hồ dự kiến: '+qty,'Nguồn: Trang giới thiệu WATER'].join('\n');
- openDialog({title:'Gửi yêu cầu trải nghiệm',message:'Thông tin đã sẵn sàng, chưa được gửi. Vui lòng soạn email hoặc sao chép nội dung và gửi qua Zalo để GPM SMART tiếp nhận. Cổng đăng ký trực tuyến đang chờ cấu hình.',request});
+const REGISTER_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxE4BgLcnCQu38jQ3ZybNJKZu-K2DPXXMGO6wAJeEXQXy_qYcSv1YOA_X77RLQKiUnF1w/exec';
+const dialog=$('contact-dialog');let timer, pendingId='', pendingKey='';
+function showResult(ok,message){clearTimeout(timer);$('dialog-title').textContent=ok?'✓ Đăng ký thành công!':'Chưa gửi được đăng ký';$('dialog-title').style.color=ok?'#087b40':'#a33';$('dialog-message').textContent=message;if(!dialog.open)dialog.showModal();if(ok)timer=setTimeout(()=>dialog.close(),5000);}
+$('dialog-close').onclick=$('confirm-close').onclick=()=>dialog.close();dialog.addEventListener('close',()=>clearTimeout(timer));
+['fullname','organization','telephone'].forEach(id=>$(id).addEventListener('input',()=>$(id).setCustomValidity('')));
+$('registration-form').addEventListener('submit',async e=>{
+ e.preventDefault();const form=e.currentTarget,button=form.querySelector('button[type=submit]');if(button.disabled)return;
+ const name=$('fullname').value.trim(),organization=$('organization').value.trim(),quantity=$('quantity').value;
+ let phone=$('telephone').value.trim().replace(/[\s().-]/g,'');if(phone.startsWith('+84'))phone='0'+phone.slice(3);else if(phone.startsWith('84'))phone='0'+phone.slice(2);
+ $('fullname').setCustomValidity(name?'':'Vui lòng nhập họ tên.');$('organization').setCustomValidity(organization?'':'Vui lòng nhập đơn vị.');$('telephone').setCustomValidity(/^0\d{9}$/.test(phone)?'':'Số điện thoại không hợp lệ.');if(!form.reportValidity())return;
+ if(!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/.test(REGISTER_ENDPOINT)){showResult(false,'Cổng đăng ký chưa được kết nối. Vui lòng liên hệ hotline.');return;}
+ const key=JSON.stringify([name,phone,organization,quantity]);if(key!==pendingKey){pendingKey=key;pendingId=crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2);}
+ const original=button.innerHTML;button.disabled=true;button.textContent='Đang gửi đăng ký…';const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),30000);
+ try{const response=await fetch(REGISTER_ENDPOINT,{method:'POST',body:new URLSearchParams({name,phone,organization,quantity,requestId:pendingId,website:form.elements.website.value}),credentials:'omit',signal:controller.signal});const result=await response.json();if(!response.ok||result.ok!==true)throw Error(result.message||'Chưa xác nhận được hồ sơ.');form.reset();pendingKey='';showResult(true,'Cảm ơn Quý khách đã đăng ký trải nghiệm GPM SMART – WATER. Chúng tôi sẽ sớm liên hệ tư vấn và hỗ trợ triển khai.');}catch(err){showResult(false,'Chưa nhận được xác nhận từ hệ thống. Vui lòng thử lại hoặc liên hệ hotline.');}finally{clearTimeout(timeout);button.disabled=false;button.innerHTML=original;}
 });
-['fullname','organization'].forEach(id=>$(id).addEventListener('input',()=>$(id).setCustomValidity('')));
-$('copy-request').addEventListener('click',async()=>{const text=$('request-text').value;try{await navigator.clipboard.writeText(text);$('dialog-status').textContent='Đã sao chép. Anh/chị có thể dán nội dung vào Zalo để gửi.'}catch{$('request-text').focus();$('request-text').select();$('dialog-status').textContent='Hãy sao chép phần văn bản đã chọn rồi mở Zalo.'}});
 </script>
 </body>
 </html>
