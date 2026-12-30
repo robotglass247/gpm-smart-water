@@ -119,6 +119,7 @@ header{background:linear-gradient(90deg,#f0f9ff,#dceffb);border-bottom:1px solid
 .floating .float-btn .contact-wave{display:block!important;z-index:2;animation:wave12 1.5s ease-out infinite!important;opacity:1;pointer-events:none}
 .floating .float-btn .contact-wave.second{animation-delay:.75s!important}
 @media(prefers-reduced-motion:reduce){.floating .float-btn,.floating .float-btn .contact-wave{animation:none!important}.floating .float-btn .contact-wave{display:none!important}}
+.economic{margin-top:8px;padding:8px;border:1px solid #b8dce9;border-radius:6px;background:#f3faff}.economic label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:600}.economic input{width:110px;max-width:45%;padding:4px;border:1px solid #b8dce9;border-radius:4px;text-align:right}.economic-values{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}.economic-values div{display:flex;flex-direction:column;gap:3px;min-width:0}.economic-values span,.economic small{font-size:11px}.economic-values strong{font-size:clamp(14px,1.5vw,21px);color:#087b40;overflow-wrap:anywhere}.economic.loss strong{color:#a33}
 </style>
 </head>
 <body>
@@ -139,10 +140,10 @@ header{background:linear-gradient(90deg,#f0f9ff,#dceffb);border-bottom:1px solid
 <div class="hero-copy">
 <span class="tag">GPM SMART – WATER</span>
 <h1>Ghi chỉ số nước &amp; quản lý tiêu thụ<span>bằng AI</span></h1>
-<p>Giải pháp số hóa ghi chỉ số nước, quản lý tiêu thụ và báo cáo cho tòa nhà, chung cư, khu đô thị, nhà máy và khu công nghiệp.</p>
+<p>Tiết kiệm thời gian – Nâng cao hiệu quả vận hành. Giải pháp số hóa ghi chỉ số và quản lý tiêu thụ nước cho chung cư, tòa nhà, khu đô thị và nhà máy.</p>
 <ul class="checks">
 <li><span class="checkmark">✓</span>Chụp ảnh đồng hồ bằng điện thoại</li>
-<li><span class="checkmark">✓</span>AI hỗ trợ đọc số, giảm sai sót</li>
+<li><span class="checkmark">✓</span>AI hỗ trợ đọc số, giảm nhập liệu thủ công</li>
 <li><span class="checkmark">✓</span>Chốt chỉ số, tổng hợp và báo cáo</li>
 <li><span class="checkmark">✓</span>Quản lý tập trung nhiều dự án</li>
 </ul>
@@ -187,7 +188,7 @@ header{background:linear-gradient(90deg,#f0f9ff,#dceffb);border-bottom:1px solid
 <div class="metric water"><span class="metric-title">GPM SMART – WATER</span><strong id="new-hours">—</strong><span id="new-days" class="sub">—</span></div>
 <div class="metric saving" id="saving-card"><span class="metric-title" id="diff-title">Tiết kiệm</span><strong id="diff-hours">—</strong><span class="pct" id="diff-pct">—</span><span class="sub" id="diff-days">—</span></div>
 </div>
-<p class="estimate-note"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-info"/></svg> <span>Định mức tham khảo, có thể điều chỉnh theo thực tế dự án. Đã gồm di chuyển và xử lý lại, chưa gồm thiết lập ban đầu. Số ngày tính theo giờ làm việc bạn nhập.</span></p>
+<div class="economic"><label for="labor-rate">Chi phí nhân công (đ/giờ) <input id="labor-rate" type="number" min="0" max="10000000" step="1000" value="60000" inputmode="numeric"></label><div class="economic-values"><div><span id="money-label-month">Giá trị thời gian tiết kiệm/tháng</span><strong id="money-month">—</strong></div><div><span id="money-label-year">Giá trị thời gian tiết kiệm/năm</span><strong id="money-year">—</strong></div></div><small>Ước tính 12 kỳ/năm, chưa trừ phí phần mềm và triển khai; không phải khoản tiền chắc chắn tiết kiệm được.</small></div><p class="estimate-note"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-info"/></svg> <span>Định mức tham khảo, có thể điều chỉnh theo thực tế dự án. Đã gồm di chuyển và xử lý lại, chưa gồm thiết lập ban đầu. Số ngày tính theo giờ làm việc bạn nhập.</span></p>
 </div>
 </div>
 </section>
@@ -204,7 +205,7 @@ header{background:linear-gradient(90deg,#f0f9ff,#dceffb);border-bottom:1px solid
 </div>
 <div class="more">
 <section class="panel" id="loi-ich"><h2>Giá trị mang lại cho đơn vị quản lý vận hành</h2><div class="values"><article class="value"><h3><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-clock"/></svg> Tiết kiệm thời gian và công sức</h3><p>Rút ngắn thời gian ghi chép, chụp ảnh, nhập liệu, đối chiếu và tổng hợp chỉ số nước.</p></article><article class="value"><h3><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chart"/></svg> Giảm chi phí vận hành</h3><p>Giảm khối lượng công việc thủ công, tối ưu nguồn nhân lực và nâng cao năng suất làm việc.</p></article><article class="value"><h3><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-menu"/></svg> Hạn chế sai sót, minh bạch số liệu</h3><p>Nhận diện đồng hồ bằng QR, AI hỗ trợ đọc số, lưu hình ảnh phục vụ kiểm tra và đối chiếu.</p></article><article class="value"><h3><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-layers"/></svg> Quản lý tập trung nhiều dự án</h3><p>Theo dõi tiến độ, kết quả ghi chỉ số và dữ liệu của các dự án trên cùng một hệ thống.</p></article><article class="value"><h3><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-menu"/></svg> Kiểm soát tiêu thụ nước</h3><p>Theo dõi biến động tiêu thụ qua các kỳ, hỗ trợ nhận biết mức tiêu thụ bất thường.</p></article><article class="value"><h3><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-menu"/></svg> Tổng hợp và báo cáo nhanh chóng</h3><p>Giảm thời gian lập báo cáo, dễ dàng tra cứu, tổng hợp và xuất dữ liệu phục vụ quản lý.</p></article></div></section>
-<section class="panel faq" id="hoi-dap"><h2>Câu hỏi thường gặp</h2><details><summary>Có phải thay đồng hồ nước đang sử dụng không?</summary><p>Không phải thay đồng hồ nếu mặt số hiển thị rõ và có thể chụp ảnh bằng điện thoại.</p></details><details><summary>Sử dụng GPM SMART – WATER mang lại hiệu quả gì?</summary><p>Tiết kiệm thời gian ghi chỉ số, giảm thao tác nhập liệu thủ công, hạn chế sai sót, minh bạch số liệu bằng hình ảnh và nâng cao hiệu quả quản lý vận hành.</p></details><details><summary>Có cần đầu tư thêm thiết bị không?</summary><p>Không cần đầu tư thiết bị đọc số chuyên dụng. Nhân viên có thể sử dụng điện thoại thông minh hiện có để ghi chỉ số nước.</p></details><details><summary>Có thể quản lý nhiều dự án trên cùng một hệ thống không?</summary><p>Có. GPM SMART – WATER hỗ trợ quản lý tập trung nhiều dự án, theo dõi tiến độ ghi chỉ số và tổng hợp dữ liệu theo từng dự án.</p></details><details><summary>Đăng ký trải nghiệm ứng dụng như thế nào?</summary><p>Điền thông tin vào biểu mẫu đăng ký trên website. GPM SMART sẽ liên hệ tư vấn và hỗ trợ triển khai phù hợp với quy mô dự án.</p></details></section>
+<section class="panel faq" id="hoi-dap"><h2>Câu hỏi thường gặp</h2><details><summary>Có phải thay đồng hồ nước đang sử dụng không?</summary><p>Không phải thay đồng hồ nếu mặt số hiển thị rõ và có thể chụp ảnh bằng điện thoại.</p></details><details><summary>Sử dụng GPM SMART – WATER mang lại hiệu quả gì?</summary><p>Tiết kiệm thời gian ghi chỉ số, giảm thao tác nhập liệu thủ công, hạn chế sai sót, minh bạch số liệu bằng hình ảnh và nâng cao hiệu quả quản lý vận hành.</p></details><details><summary>Có cần đầu tư thêm thiết bị không?</summary><p>Không cần đầu tư thiết bị đọc số chuyên dụng. Nhân viên có thể sử dụng điện thoại thông minh hiện có để ghi chỉ số nước.</p></details><details><summary>Có thể quản lý nhiều dự án trên cùng một hệ thống không?</summary><p>Có. GPM SMART – WATER hỗ trợ quản lý tập trung nhiều dự án, theo dõi tiến độ ghi chỉ số và tổng hợp dữ liệu theo từng dự án.</p></details><details><summary>AI đọc sai chỉ số thì xử lý thế nào?</summary><p>Nhân viên kiểm tra ảnh và đối chiếu chỉ số trước khi xác nhận; ảnh không rõ cần được kiểm tra hoặc chụp lại.</p></details><details><summary>Có thể xuất dữ liệu phục vụ tính tiền nước không?</summary><p>Dữ liệu chỉ số và tiêu thụ được tổng hợp để phục vụ công tác tính tiền nước theo quy trình của đơn vị quản lý.</p></details><details><summary>Chi phí sử dụng ứng dụng như thế nào?</summary><p>Liên hệ GPM SMART để được tư vấn theo quy mô và nhu cầu của dự án.</p></details><details><summary>Dữ liệu và hình ảnh đồng hồ được quản lý như thế nào?</summary><p>Phạm vi truy cập, lưu trữ và sử dụng dữ liệu sẽ được thống nhất với đơn vị quản lý trước khi triển khai.</p></details><details><summary>Đăng ký trải nghiệm ứng dụng như thế nào?</summary><p>Điền thông tin vào biểu mẫu đăng ký trên website. GPM SMART sẽ liên hệ tư vấn và hỗ trợ triển khai phù hợp với quy mô dự án.</p></details></section>
 
 </div>
 </main>
@@ -240,6 +241,12 @@ function calculate(){
  $('diff-title').textContent=loss?'Tăng thời gian':'Tiết kiệm';$('diff-hours').textContent=fmt(Math.abs(diff))+' giờ';
  $('diff-pct').textContent=oldHours>0?(loss?'Tăng ':'Giảm ')+fmt(Math.abs(diff)/oldHours*100)+'%':'—';
  $('diff-days').textContent=days(Math.abs(diff));$('saving-card').classList.toggle('loss',loss);
+ const rate=numberValue('labor-rate',0,10000000), money=Math.abs(diff)*rate;
+ const vnd=x=>new Intl.NumberFormat('vi-VN',{maximumFractionDigits:0}).format(x)+' đ';
+ $('money-month').textContent=vnd(money);$('money-year').textContent=vnd(money*12);
+ $('money-label-month').textContent=loss?'Giá trị thời gian tăng/tháng':'Giá trị thời gian tiết kiệm/tháng';
+ $('money-label-year').textContent=loss?'Giá trị thời gian tăng/năm':'Giá trị thời gian tiết kiệm/năm';
+ $('labor-rate').closest('.economic').classList.toggle('loss',loss);
 }
 $('hieu-qua').addEventListener('input',e=>{if(e.target instanceof HTMLInputElement)calculate()});
 $('hieu-qua').addEventListener('change',e=>{const x=e.target;if(!(x instanceof HTMLInputElement)||x.type!=='number'||x.value==='')return;const min=x.min===''?0:Number(x.min),max=x.max===''?Infinity:Number(x.max);if(Number.isFinite(x.valueAsNumber)){let c=clamp(x.valueAsNumber,min,max);if(x.id==='meters')c=Math.floor(c);if(c!==x.valueAsNumber)x.value=c}calculate()});
